@@ -13,7 +13,6 @@ import android.provider.Settings;
 import android.util.Log;
 import android.widget.Toast;
 
-import eu.chainfire.libsuperuser.Shell;
 import static gamingbd.pro.Native.*;
 
 public class MainActivity extends AppCompatActivity {
@@ -26,23 +25,17 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        /**
-         * Get Super User Permission
-         */
-        GetSuperUserPermission(this);
-        Log.d("Debug", Build.CPU_ABI);
+        Log.d("Kiệt Vanthex", "Đang khởi chạy menu...");
+        Log.d("Kiệt Vanthex", Build.CPU_ABI);
 
-        /**
-         * Disable SeLinux to use ptrace system call/
-         */
-        Utils.disableSeLinux(getApplicationContext());
+        // Bỏ qua hàm check Root thật để chạy mượt trên môi trường ảo/Shizuku
+        // GetSuperUserPermission(this); 
+        
+        // Bỏ qua hàm tắt SELinux vì Shizuku không cho phép ghi trực tiếp
+        // Utils.disableSeLinux(getApplicationContext());
 
-        /**
-         * Start Floating Service & Kill Current Activity/
-         */
         StartFloating(this);
         finish();
-
     }
 
     public static void StartFloating(Context context) {
@@ -53,16 +46,4 @@ public class MainActivity extends AppCompatActivity {
             Process.killProcess(Process.myPid());
         }
     }
-
-    public static boolean GetSuperUserPermission(Context context){
-        try {
-            Shell.Pool.SU.run("su");
-            if ( SuperUserPermissionGranted() )
-                return true;
-        } catch (Shell.ShellDiedException e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
-
 }
